@@ -39,6 +39,10 @@ const tests = [
         assert.strictEqual(ctx.fileSlug(''), 'network');
         assert.strictEqual(ctx.fileSlug(undefined), 'network');
     }],
+    ['fileStamp uses local date and time, zero-padded', () => {
+        assert.strictEqual(ctx.fileStamp(new Date(2026, 0, 5, 9, 3, 7)), '2026-01-05_090307');
+        assert.strictEqual(ctx.fileStamp(new Date(2026, 10, 30, 14, 32, 5)), '2026-11-30_143205');
+    }],
     ['summary texts', () => {
         const s = plain(ctx.buildExportSummary(result));
         assert.strictEqual(s.score, '2.35 (Low)');

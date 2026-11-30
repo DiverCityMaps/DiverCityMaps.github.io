@@ -19,6 +19,13 @@ function fileSlug(name) {
     return String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'network';
 }
 
+// Local date and time for file names ("2026-11-30_143205"), so two exports
+// never share a name.
+function fileStamp(d) {
+    const z = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`;
+}
+
 // Footer texts. r: lastRouteResult plus origin/destination [lat, lng],
 // distanceKm, city and date (YYYY-MM-DD).
 function buildExportSummary(r) {
@@ -186,8 +193,8 @@ function exportMapImage() {
     if (!lastRouteResult || selectedNodes.length < 2) { showToast('⚠ Compute a route first'); return; }
     if (map._animatingZoom) { showToast('⚠ Wait for the map to settle'); return; }
 
-    const date = new Date().toISOString().slice(0, 10);
-    const canvas = renderExportCanvas(date);
+    const stamp = fileStamp(new Date());
+    const canvas = renderExportCanvas(stamp.slice(0, 10));
 
     // toBlob throws a SecurityError if a layer without CORS tainted the canvas
     new Promise((resolve, reject) =>
@@ -196,7 +203,7 @@ function exportMapImage() {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `divercity_${fileSlug(currentCity)}_${date}.png`;
+        a.download = `divercity_${fileSlug(currentCity)}_${stamp}.png`;
         document.body.appendChild(a);
         a.click();
         a.remove();
