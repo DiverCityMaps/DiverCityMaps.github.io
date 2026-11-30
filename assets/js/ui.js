@@ -48,13 +48,7 @@ function createInfoBox() {
         const destLat   = destCoords[1],   destLng   = destCoords[0];
         const distance  = haversineDistance(originLat, originLng, destLat, destLng);
 
-        const thresholds = [0.40, 0.55, 0.70, 0.82].map(t => t * k);
-        const labels = ['Very Low', 'Low', 'Medium', 'High', 'Very High'];
-        const colors = ['#dc2626', '#ea580c', '#6b7280', '#16a34a', '#2563eb'];
-        let scoreLabel, scoreColor;
-        const idx = thresholds.findIndex(t => prdScore < t);
-        if (idx === -1) { scoreLabel = labels[4]; scoreColor = colors[4]; }
-        else            { scoreLabel = labels[idx]; scoreColor = colors[idx]; }
+        const { label: scoreLabel, color: scoreColor } = prdLevel(prdScore, k);   // export_image.js
 
         const interpretation = PRD_INTERPRETATIONS[scoreLabel] || '';
         const cityDisplay    = currentCity ? `<div class="dc-city-name">📍 ${currentCity}</div>` : '';
@@ -72,6 +66,14 @@ function createInfoBox() {
                             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
                         </svg>
                         <span>Share</span>
+                    </button>
+                    <button id="export-btn" class="dc-icon-btn" title="Export map and metrics as PNG">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <span>Export</span>
                     </button>
                     <button id="reset-btn" class="dc-icon-btn" title="Clear route">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -135,6 +137,11 @@ function createInfoBox() {
         });
 
         document.getElementById("reset-btn").addEventListener("click", () => resetRoute());
+
+        document.getElementById("export-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            exportMapImage();
+        });
 
         document.getElementById("share-btn").addEventListener("click", (e) => {
             e.stopPropagation();

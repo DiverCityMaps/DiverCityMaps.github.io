@@ -250,7 +250,8 @@ let initialNetworkReady = Promise.resolve();   // set by initializeMap
 
 function initializeMap() {
     osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | Road network data © OpenStreetMap contributors, <a href="https://opendatacommons.org/licenses/odbl/" target="_blank">ODbL</a>'
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | Road network data © OpenStreetMap contributors, <a href="https://opendatacommons.org/licenses/odbl/" target="_blank">ODbL</a>',
+        crossOrigin: true   // lets exportMapImage read the tiles (OSM sends CORS headers)
     });
 
     map = L.map('map', {
@@ -348,6 +349,7 @@ function finishComputation(allPaths, pathCosts) {
         ? Math.round(Math.min(...pathCosts) / 60)
         : undefined;
 
+    lastRouteResult = { numNSP, spatialSpread, diverCity, fastestTimeMin, k, p, epsilon, attractorSpeedMultiplier };
     updateInfoBox(selectedNodes[0], selectedNodes[1], numNSP, spatialSpread, diverCity, fastestTimeMin);
 
     // Keep address bar in sync with current route
@@ -368,6 +370,7 @@ function resetRoute() {
 
     updateInfoBoxDefault();
     isRouteComputed = false;
+    lastRouteResult = null;
 
     // URL no longer describes a route
     if (typeof clearURLHash === 'function') clearURLHash();
