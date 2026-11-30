@@ -186,8 +186,7 @@ function loadNetwork(roadsData, source) {
 function saveCurrentNetwork() {
     if (!RoadsData) { showToast('⚠ No network loaded'); return; }
     const text = serializeNetwork(RoadsData, networkSource, currentCity);
-    const slug = String(currentCity).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'network';
-    const fileName = `divercity_${slug}_${new Date().toISOString().slice(0, 10)}.json`;
+    const fileName = `divercity_${fileSlug(currentCity)}_${new Date().toISOString().slice(0, 10)}.json`;
     const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
     const a = document.createElement('a');
     a.href = url;

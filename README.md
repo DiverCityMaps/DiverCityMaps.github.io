@@ -24,6 +24,7 @@ Standalone Node scripts, no dependencies:
 node tests/test_routing_core.js
 node tests/test_graph_construction.js
 node tests/test_network_file.js
+node tests/test_export_image.js
 ```
 
 ## Credits
