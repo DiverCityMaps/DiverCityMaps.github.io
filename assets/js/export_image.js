@@ -37,10 +37,10 @@ function buildExportSummary(r) {
     ];
     if (r.fastestTimeMin !== undefined) metrics.push(`${r.fastestTimeMin} min fastest`);
     const params = [`k=${r.k}`, `p=${r.p}`, `ε=${r.epsilon}`];
-    if (r.attractorSpeedMultiplier !== 1) params.push(`attractor speed ×${r.attractorSpeedMultiplier}`);
+    if (r.attractorSpeedMultiplier !== 1) params.push(`major corridor speed ×${r.attractorSpeedMultiplier}`);
     const ll = c => `${c[0].toFixed(5)}, ${c[1].toFixed(5)}`;
     return {
-        title: 'DiverCity (Potential Route Diversification)',
+        title: 'Potential Route Diversity',
         score: `${r.diverCity.toFixed(2)} (${level.label})`,
         color: level.color,
         city: r.city || '',
@@ -109,7 +109,7 @@ function drawExportFooter(ctx, W, y0, H, s, sum) {
     ctx.fillText(sum.metrics, pad, y0 + 50 * s);
 
     // Legend on the right of row 2
-    const legend = [['#1e3a8a', 'Near-shortest'], ['#ef4444', 'Non-near-shortest'], ['#f0b842', 'Attractor']];
+    const legend = [['#1e3a8a', 'Near-shortest'], ['#ef4444', 'Non-near-shortest'], ['#f0b842', 'Major corridors']];
     ctx.font = font(11, 400);
     let x = W - pad;
     for (let i = legend.length - 1; i >= 0; i--) {

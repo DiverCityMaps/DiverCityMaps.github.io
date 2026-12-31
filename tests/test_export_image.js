@@ -52,10 +52,10 @@ const tests = [
         assert.strictEqual(s.meta, 'O 41.89021, 12.49231  →  D 41.90224, 12.45390  ·  k=5, p=0.1, ε=0.3  ·  2026-11-30');
         assert.ok(s.credits.includes('OpenStreetMap contributors'));
     }],
-    ['summary: no fastest time, attractor multiplier shown when not 1', () => {
+    ['summary: no fastest time, major corridor multiplier shown when not 1', () => {
         const s = plain(ctx.buildExportSummary(Object.assign({}, result, { fastestTimeMin: undefined, attractorSpeedMultiplier: 0.8 })));
         assert.ok(!s.metrics.includes('fastest'));
-        assert.ok(s.meta.includes('attractor speed ×0.8'));
+        assert.ok(s.meta.includes('major corridor speed ×0.8'));
     }],
     ['summary: zero routes', () => {
         const s = plain(ctx.buildExportSummary(Object.assign({}, result, { numNSP: 0, spatialSpread: 0, diverCity: 0 })));

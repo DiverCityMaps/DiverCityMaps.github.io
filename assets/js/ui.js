@@ -7,7 +7,7 @@ const PRD_INTERPRETATIONS = {
     'Low':       'Few distinct alternatives are available for this trip.',
     'Medium':    'A moderate number of distinct routes are available.',
     'High':      'Many distinct alternatives exist for this trip.',
-    'Very High': 'Excellent diversification, with many well-separated alternatives.'
+    'Very High': 'Excellent route diversity, with many well-separated alternatives.'
 };
 
 function createInfoBox() {
@@ -86,7 +86,7 @@ function createInfoBox() {
             </div>
             ${cityDisplay}
             <div class="dc-prd-block">
-                <div class="dc-prd-label">Potential Route Diversification</div>
+                <div class="dc-prd-label">Potential Route Diversity</div>
                 <div class="dc-prd-score" style="color:${scoreColor};">
                     ${prdScore.toFixed(2)}<span class="dc-prd-tag" style="color:${scoreColor};"> (${scoreLabel})</span>
                 </div>
@@ -379,7 +379,7 @@ function addAboutPanel() {
     overlay.innerHTML = `
         <div class="about-modal">
             <span class="about-modal-close" id="about-close">✕</span>
-            <h2>Potential Route Diversification</h2>
+            <h2>Potential Route Diversity</h2>
             <p>Measures how effectively a road network supports multiple efficient and spatially distinct routes between an origin and destination.</p>
             <div class="about-formula">D(u,v) = S(NSR) · |NSR|</div>
 
@@ -395,7 +395,7 @@ function addAboutPanel() {
                         <path class="route-path low-r2" d="M24,40 L65,40 Q82,40 96,40" stroke="#1e3a8a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.55"/>
                         <path class="route-path low-r3" d="M24,40 L65,40 Q82,46 96,40" stroke="#1e3a8a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.3"/>
                     </svg>
-                    <div class="about-diagram-sub">Routes overlap heavily,<br>low diversification</div>
+                    <div class="about-diagram-sub">Routes overlap heavily,<br>low route diversity</div>
                 </div>
                 <div class="about-diagram-divider"></div>
                 <div class="about-diagram-col">
@@ -407,13 +407,13 @@ function addAboutPanel() {
                         <path class="route-path high-r2" d="M24,40 Q60,40 96,40" stroke="#1e3a8a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
                         <path class="route-path high-r3" d="M24,40 Q60,72 96,40" stroke="#1e3a8a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.45"/>
                     </svg>
-                    <div class="about-diagram-sub">Routes spread out,<br>high diversification</div>
+                    <div class="about-diagram-sub">Routes spread out,<br>high route diversity</div>
                 </div>
             </div>
 
             <p><b>|NSR|</b> — number of <i>near-shortest routes</i>: paths whose travel time is within <b>ε%</b> of the fastest route, generated via path penalization with factor <b>p</b>.</p>
             <p><b>S(NSR)</b> — spatial spread: <span style="font-family:monospace">1 − J(NSR)</span>, where J is the average weighted Jaccard similarity among route pairs.</p>
-            <p>D(u,v) ranges in <b>[0, k]</b>. Values close to k indicate high diversification.</p>
+            <p>D(u,v) ranges in <b>[0, k]</b>. Values close to k indicate high route diversity.</p>
             <p style="font-size:11px; color:#9ca3af;">Shared links re-download current OpenStreetMap data; results may vary slightly as the map evolves.</p>
             <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
                 <a href="https://arxiv.org/abs/2510.02582" target="_blank" class="about-link">📄 Paper (pre-print)</a>

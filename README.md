@@ -1,6 +1,6 @@
 # DiverCity Maps
 
-Interactive map to explore the Potential Route Diversification (PRD) of an origin-destination pair on a road network. It computes k alternative paths with cumulative, directed path penalization and scores them with weighted Jaccard similarity.
+Interactive map to explore the Potential Route Diversity (PRD) of an origin-destination pair on a road network. It computes k alternative paths with cumulative, directed path penalization and scores them with weighted Jaccard similarity.
 
 ## Run locally
 
